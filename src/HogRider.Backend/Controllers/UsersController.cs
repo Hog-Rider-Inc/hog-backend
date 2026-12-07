@@ -18,6 +18,9 @@ namespace HogRider.Backend.Controllers
         }
 
         [HttpGet("{userId}/orders")]
+        [ProducesResponseType(typeof(List<OrderDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUsersOrders(int userId)
         {
             if (userId <= 0)
@@ -32,6 +35,9 @@ namespace HogRider.Backend.Controllers
         }
 
         [HttpPost("{userId}/order")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> CreateOrder(
             int userId,
             [FromBody] CreateOrderRequest request)
