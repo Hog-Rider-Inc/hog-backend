@@ -15,6 +15,7 @@ public class DietaryTagsController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(List<DietaryTagDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> Get()
     {
         var tags = await _context.DietaryTags
